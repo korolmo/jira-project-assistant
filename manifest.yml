@@ -1,0 +1,39 @@
+app:
+  id: ari:cloud:ecosystem::app/b793badf-4732-4f7c-9561-71c88bd8e4f7
+  runtime:
+    name: nodejs22.x
+
+modules:
+  jira:projectPage:
+    - key: jpa-project-page
+      resource: main-v2
+      resolver:
+        endpoint: jpa-remote-endpoint
+      layout: native
+      title: Jira Project Assistant
+  endpoint:
+    - key: jpa-remote-endpoint
+      remote: jpa-backend
+      auth:
+        appUserToken:
+          enabled: true
+
+resources:
+  - key: main-v2
+    path: apps/frontend/dist
+
+permissions:
+  scopes:
+    - read:app-user-token
+    - read:jira-work
+    - read:jira-user
+    - write:jira-work
+  content:
+    styles:
+      - unsafe-inline
+
+remotes:
+  - key: jpa-backend
+    baseUrl: https://findings-socks-destiny-half.trycloudflare.com
+    operations:
+      - compute

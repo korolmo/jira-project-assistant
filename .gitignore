@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vite
+apps/frontend/dist/
+
+# Backend build output
+apps/backend/dist/
+
+# Atlassian Forge and generated build artifacts
+.forge/
+out/
+build/
+.turbo/
+.playwright-mcp/
+.vite/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
